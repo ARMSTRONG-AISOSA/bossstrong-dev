@@ -541,6 +541,118 @@ export const projects: Project[] = [
     disclaimer:
       "Casual Kitchen Express is a portfolio concept: the brand, menu and business were designed for this project. Payments, refunds, deliveries and rider payouts are simulated; no real money moves and no card details are collected. The code is MIT-licensed; the CKE name and logo are not part of that grant. Menu photo credits are in the project's repository.",
   },
+  {
+    slug: "hwc-wellness",
+    name: "HWC Wellness — Healthy and Wholesome Choices",
+    seoTitle: "HWC Wellness — Shop, Bookings and Blog",
+    shortDescription:
+      "A website a wellness business owner runs herself: a WordPress shop that checks out on WhatsApp, paid consultation booking, a blog and full search setup, built on free software only.",
+    featured: true,
+    role: "Sole developer for a paid client — proposal and requirements, design, a custom WordPress theme, the shop, booking and email setup, SEO, documentation and training. Built using an AI-assisted workflow (Claude Code).",
+    techStack: [
+      "WordPress 7.1",
+      "Custom block theme (Full Site Editing)",
+      "PHP 8.3",
+      "theme.json + plain CSS",
+      "Vanilla JavaScript",
+      "WooCommerce",
+      "Order on Mobile for WooCommerce",
+      "Contact Form 7",
+      "WP Mail SMTP",
+      "Flamingo",
+      "Rank Math SEO",
+      "WP Super Cache",
+      "Calendly",
+      "WhatsApp click-to-chat",
+      "Google Search Console",
+      "Bing Webmaster Tools",
+      "LocalWP + WP-CLI",
+      "Playwright",
+    ],
+    problem: [
+      "Choice Okubio Okon runs Healthy and Wholesome Choices, a health and wellness business in Benin City trading as HWC Wellness. She sells wellness products, runs paid consultations and leads a WhatsApp accountability community, the HWC Wellness Club. Before this project the business lived across Instagram, LinkedIn, WhatsApp chats and word of mouth, with no single place that showed her qualifications, listed what she offers or took an order.",
+      "The real brief was bigger than a website. Orders and payments already happened on WhatsApp and by bank transfer, and card payments weren't wanted. Consultations had to be paid for before they were booked. Once the site was handed over, she had to run all of it herself, from products and prices to articles and contact details, without a developer or a line of code. And apart from the domain and hosting, nothing could carry a recurring cost.",
+    ].join("\n\n"),
+    goals: [
+      "Give the business one authoritative home online: who Choice is, what her qualifications are and what she offers, with every claim backed by her documents.",
+      "Sell products and services, and book paid consultations, through the WhatsApp-and-bank-transfer process she already runs, while still keeping a record of every order.",
+      "Collect newsletter subscribers and contact messages with consent, and be found on Google and Bing: in person in Benin City, and online across Nigeria and beyond.",
+      "Let her change anything on the site herself, on free software only, so the domain and hosting are the only things that ever renew.",
+    ].join("\n\n"),
+    solution: [
+      "One WordPress site with a custom block theme I built for the business (`hwc-wellness`), a WooCommerce shop that checks out through WhatsApp, a blog, a newsletter sign-up, WhatsApp-first consultation booking and a full search setup. The pages are Home, About, Products & Services, Blog, Contact, Privacy Policy and Terms, plus a hidden booking page that Choice sends on WhatsApp.",
+      "The shop follows the way she already sells. A fixed-price item goes in the cart, and at checkout WooCommerce saves a real order as On hold, emails both sides, and opens WhatsApp with the order written out. She sends her account details, the customer pays by transfer and sends a receipt, and she marks the order Completed. Plans priced as a range show the range with an Enquire button that opens WhatsApp instead, so they can never be bought by mistake. Consultations work the same way: every Book a consultation button opens WhatsApp, the fee is paid there, and only then does she send her Calendly link.",
+      "The owner's side was built just as carefully. A Site Details screen holds every phone number, email, address, social link, opening hour and WhatsApp message, and every page reads from it, so one change updates the whole site. A Credentials screen manages the qualifications on the About page. Each product has a price type (fixed, range or order on WhatsApp), Popular is a star she clicks in the product list, and New badges expire on their own after 30 days. Contact messages and newsletter sign-ups are emailed to her and kept in WordPress, and the subscriber list exports to a spreadsheet.",
+      "Around the site: three mailboxes on her domain (hello@, info@ and support@) connected to her Gmail with SPF and DKIM; Google Search Console and Bing Webmaster Tools verified with the sitemap submitted; the business name, logo and areas served (Benin City in person; Lagos, Abuja, Port Harcourt, Asaba, Nigeria and beyond online) in the structured data; a Privacy Policy written for Nigeria's NDPA and a Terms and Conditions page; five starter articles; and an illustrated guide, How to manage the HWC Wellness website.",
+    ].join("\n\n"),
+    highlights: [
+      "One Site Details screen drives every phone number, email, address, social link, opening hour and WhatsApp message on the site, through 15 dynamic blocks, smart buttons and a `[hwc_detail]` tag.",
+      "Three price types on one product card: Add to cart for fixed prices, Enquire on WhatsApp for price ranges (which can never be bought by mistake), and Order on WhatsApp.",
+      "WhatsApp checkout that still keeps records: every cart order is saved in WooCommerce as On hold and emailed to both sides before WhatsApp opens.",
+      "A one-click setup that builds the site from 33 block patterns, is safe to run again, and never overwrites text the owner has edited.",
+      "Free software only: apart from the domain and hosting, nothing renews. No paid plugins, page builder, analytics or API keys.",
+    ],
+    screenshots: [
+      {
+        src: "/projects/hwc-wellness/home.webp",
+        alt: "Home page hero: Build the life you dream of, without sacrificing your health, beside Choice's portrait",
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: "/projects/hwc-wellness/products.webp",
+        alt: "Products and services with the three price types: Add to cart, Join on WhatsApp and Enquire",
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: "/projects/hwc-wellness/contact.webp",
+        alt: "Contact page with WhatsApp, call, email, the three booking steps, opening hours and the contact form",
+        width: 1280,
+        height: 800,
+      },
+      {
+        src: "/projects/hwc-wellness/site-details.webp",
+        alt: "The Site Details screen in the WordPress dashboard, where the owner edits contact details for the whole site",
+        width: 1280,
+        height: 640,
+      },
+      {
+        src: "/projects/hwc-wellness/admin-products.webp",
+        alt: "The WordPress product list showing each item's price type and the Popular star",
+        width: 1080,
+        height: 758,
+      },
+    ],
+    architecture: [
+      "The site was built in three stages. First a static HTML, CSS and JavaScript prototype, generated from page sources by a small Python script, which Choice approved. Then a WordPress block theme translated from it and checked side by side against the prototype on every page at desktop and phone widths. Then a local copy of the site (LocalWP, with the real plugins) where every change is tested before the theme is uploaded to the live host.",
+      "Settings drive the content, not saved HTML. Anything that can change, such as contact details, prices mentioned in text, social links or the club price, comes from 15 dynamic blocks that read Site Details when the page renders; from smart button classes (`hwc-book`, `hwc-whatsapp`, `hwc-call`, `hwc-email`, `hwc-club`) whose links are filled in at the same moment; or from a `[hwc_detail]` tag for values inside running text. Nothing is hardcoded in a page, so nothing goes stale.",
+      "An HWC Setup screen creates the whole site in one click: pages from 33 block patterns, menus, starter products, the contact form, payment and checkout settings, the starter articles and SEO metadata. It's safe to run again, because it only creates what's missing and only changes text nobody has edited, and a migration step updates live text under the same rule, so Choice's own edits are never overwritten. The links it saves are root-relative, which is what let the local site move to the real domain without a single broken link.",
+    ].join("\n\n"),
+    frontend:
+      "A light, warm design built around the logo green, with a forest-green hero and footer matched to the wall behind her in the portrait, so the photo blends in without cutting out its background, and an orange accent she asked for. Headings use Fraunces and body text DM Sans, both self-hosted. Every text colour pair passes WCAG AA; orange on white measures only 2.8:1, so a deeper orange carries any orange text. The design tokens live in `theme.json`, so the colours, fonts and spacing she can choose from in the editor are the approved ones. It's plain CSS and vanilla JavaScript with no build step: a sticky header that becomes a menu below 1280px, a cart drawer, a club pop-up built on `<dialog>` that remembers how recently a visitor closed it, a gold focus ring, labelled forms with inline errors and reduced-motion support. It's mobile first, because most visitors arrive from WhatsApp and Instagram on their phones.",
+    backend:
+      "WordPress and PHP, extended with my own theme code: 45 PHP files and about 5,400 lines in total. `inc/site-details.php` registers the settings screen with the Settings API. `inc/woocommerce.php` adds the price type box to the product screen, the Enquire and WhatsApp buttons, the badges, a products block and a trimmed checkout (email, name, phone and country only; no shipping, coupons or accounts), and sends order emails from her business address under the business name. WhatsApp checkout comes from Order on Mobile for WooCommerce, which saves the order first; the theme supplies its message, keeps its number in sync with Site Details and turns off its usage report. Contact Form 7 sends through her real mailbox via WP Mail SMTP, with a honeypot against spam, and Flamingo keeps a copy of every message and sign-up. Output is escaped, nonces and capabilities are checked, and the site keeps working if WooCommerce or Contact Form 7 is switched off.",
+    database:
+      "WordPress's own MariaDB tables, with no custom tables. Products and services are WooCommerce products in two categories, with the price type and range stored as product meta. Qualifications are a small custom post type, with optional certificate images that stay hidden unless she switches them on. Contact details live in a single options entry behind the Site Details screen, and messages and sign-ups (with the time consent was given) are Flamingo records. Using WordPress's own content types means Choice manages all of it from the standard dashboard, and the host's backups cover it.",
+    challenges: [
+      "The proposal I wrote planned hand-coded pages with Tailwind, with WordPress only for the blog and shop. Once the prototype was approved it was clear that this split would leave her unable to edit most of her own site, so I recommended one WordPress site with a custom block theme and plain CSS instead, and she approved the change.",
+      "WhatsApp checkout needed testing, not trust. I tried the candidate plugins on the local site. One added two order buttons, put the wrong country in the message, marked unpaid orders as Processing and asked for US-style fields by default. The one I chose saves a real order first, but its default message crashed on PHP 8 and it sent a daily usage report, so the theme now supplies the message and blocks the report. Test orders also failed at first because no payment method was switched on; setup now turns on bank transfer if none is.",
+      "WordPress caches a theme's patterns until the theme's version changes, which once left the Terms page empty after an update. Setup now refreshes the patterns and fills empty pages, and every change bumps the version. The shop's Coming soon mode hid the Terms page too, because WooCommerce treats it as a store page, so the theme keeps it public. The host's installer left date-based links, open comments and the wrong time zone, which setup now corrects, and the hosting needed a newer PHP version and more memory before the contact form plugin would run.",
+      "The planned newsletter service never finished sign-up: its phone verification code didn't arrive on a Nigerian number. Rather than hold up the launch, sign-ups are stored on the site with the time consent was given, ready to export to whichever sending service she picks, and the Privacy Policy says exactly that. On a health site the copy needed the same care: every credential claim was checked against her certificates, the copy avoids cure claims, and a short disclaimer sits on the Products page and every article.",
+    ].join("\n\n"),
+    technicalDecisions:
+      "A custom block theme over a ready-made theme or Elementor: it matches the approved design exactly, it's the lightest option on a starter host, and it leaves no lock-in and no licence to renew (Elementor Pro is a yearly subscription). Plain CSS and `theme.json` over Tailwind, because a build step is something a non-developer can't maintain. Rank Math's free version as the single SEO plugin, with a URL-prefix Search Console property verified by an HTML tag. No analytics, so there are no tracking cookies and no cookie banner, with Search Console and Bing as the reports. A plain Google Maps embed with no API key, because a key needs a billing account. Every decision, 47 in all, is numbered and recorded with its status in the project's architecture document, and a free-only plugin checklist stops a paid upgrade from slipping in later.",
+    results:
+      "Live at hwcwellness.com since late November 2026, with the shop open. Cart orders, Enquire, Order on WhatsApp, checkout, the On hold order and the WhatsApp hand-off were tested end to end on the local site and on the live one, along with the contact form, the newsletter sign-up and the order emails to both sides. Every pattern and template passes WordPress's block validator, and every PHP file passes a syntax check. The site is verified in Google Search Console and Bing Webmaster Tools with its sitemap submitted, and the three domain mailboxes deliver with SPF and DKIM in place. Choice is the site's administrator, every account that holds her data is handed over to her rather than kept by the developer, and she has a seven-section illustrated guide for every routine task. Beyond the original proposal, the build added the Terms page, the Site Details and Credentials screens, the three price types, the badges, the Wellness Club section and pop-up, five starter articles and the areas-served search setup.",
+    lessonsLearned:
+      "When a client will run the site alone, the admin screens are as much the product as the pages are. Putting every detail on one settings screen, and making setup safe to run again, did more for her independence than any visual feature. Fitting the software to how the business already works (WhatsApp, bank transfer, payment before booking) worked better than asking her customers to change. And test plugins before trusting them: one of the WhatsApp checkout plugins I tried failed in four different ways on a real test checkout.",
+    image: {
+      src: "/projects/hwc-wellness.jpg",
+      alt: "Homepage hero of the HWC Wellness website: Build the life you dream of, without sacrificing your health",
+    },
+    liveUrl: "https://hwcwellness.com",
+  },
 ];
 
 export function getFeaturedProjects(): Project[] {

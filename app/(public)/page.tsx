@@ -11,12 +11,13 @@ import { Reveal } from "@/components/shared/reveal";
 
 // The three featured projects shown on Home, in order, picked by the owner
 // (2026-11-08: Dexplorer took Kempt Laundry's slot; 2026-11-20: Casual
-// Kitchen Express took bossstrong-dev's). /projects still lists every
+// Kitchen Express took bossstrong-dev's; 2026-11-30: HWC Wellness took
+// Blessing's). /projects still lists every
 // featured project.
 const HOME_PROJECT_SLUGS = [
   "casual-kitchen-express",
   "dexplorer",
-  "blessing-osamudiamen-portfolio",
+  "hwc-wellness",
 ];
 import { buildMetadata, personJsonLd } from "@/lib/seo";
 import { DEFAULT_TITLE } from "@/lib/site-config";
@@ -168,9 +169,9 @@ export default async function HomePage() {
             Armstrong Omoregie
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-body-lg text-text-secondary">
-            I design and build complete web and mobile applications —
-            frontend, backend, database, and deployment — with an emphasis on
-            solving real problems, not just shipping interfaces.
+            I design and build complete web and mobile applications — frontend,
+            backend, database, and deployment — with an emphasis on solving real
+            problems, not just shipping interfaces.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/projects" className={buttonVariants({ size: "lg" })}>
