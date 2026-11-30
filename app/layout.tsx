@@ -42,9 +42,9 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint to set the initial color theme with no flash.
-// An explicit choice in localStorage wins; otherwise follow the system
-// preference, and keep following it live until the visitor chooses. (design spec §2.3)
-const themeInitScript = `(function(){try{var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)');document.documentElement.classList.toggle('dark',s?s==='dark':m.matches);if(!s){m.addEventListener('change',function(e){if(!localStorage.getItem('theme'))document.documentElement.classList.toggle('dark',e.matches);});}}catch(e){}})();`;
+// An explicit choice in localStorage wins; otherwise default to dark. The
+// device's light/dark setting is deliberately ignored. (design spec §2.3)
+const themeInitScript = `(function(){try{var s=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',s!=='light');}catch(e){document.documentElement.classList.add('dark');}})();`;
 
 // iOS Safari only applies :active styles to non-form/anchor elements (e.g. a
 // hover-card <div>) when a touchstart listener exists somewhere in the

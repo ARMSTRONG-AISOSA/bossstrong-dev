@@ -23,7 +23,7 @@ function getSnapshot() {
 }
 
 function getServerSnapshot() {
-  return false;
+  return true; // dark is the default (design spec §2.3)
 }
 
 // `className` replaces the default public-site styling — the admin nav passes
