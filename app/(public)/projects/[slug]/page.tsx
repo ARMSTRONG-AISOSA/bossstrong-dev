@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Download, Globe, Tag } from "lucide-react";
+import { Download, Globe, Lock, Tag } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, projects } from "@/lib/data/projects";
 import { buildMetadata } from "@/lib/seo";
@@ -152,6 +152,7 @@ export default async function ProjectDetailPage({
   const hasLinks =
     proj.liveUrl ||
     proj.repoUrl ||
+    proj.codeOnRequest ||
     proj.downloadUrl ||
     proj.downloads?.length ||
     proj.releasesUrl;
@@ -186,6 +187,15 @@ export default async function ProjectDetailPage({
             <GithubIcon className="h-4 w-4" aria-hidden="true" />
             GitHub Repo
           </a>
+        ) : null}
+        {proj.codeOnRequest ? (
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border px-4 font-medium text-text-primary transition-colors hover:bg-surface-alt"
+          >
+            <Lock className="h-4 w-4" aria-hidden="true" />
+            Code on request
+          </Link>
         ) : null}
         {downloadLinks.map((download) => (
           <a

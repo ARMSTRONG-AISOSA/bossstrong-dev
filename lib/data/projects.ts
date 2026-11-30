@@ -39,6 +39,10 @@ export type Project = {
   ogImage?: { src: string; alt: string };
   liveUrl?: string;
   repoUrl?: string;
+  // Private repository (projects-specification.md §4.6): a "Code on request"
+  // button to the Contact page takes the GitHub Repo button's place. Use
+  // it instead of `repoUrl`, never both.
+  codeOnRequest?: boolean;
   // App projects (projects-specification.md §4.5): a direct download of the
   // latest build and the page listing every release. Download APK shows on
   // the card and the case-study page; All Releases only on the page.
@@ -652,6 +656,7 @@ export const projects: Project[] = [
       alt: "Homepage hero of the HWC Wellness website: Build the life you dream of, without sacrificing your health",
     },
     liveUrl: "https://hwcwellness.com",
+    codeOnRequest: true,
   },
 ];
 
