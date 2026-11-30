@@ -2,9 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Manual dark mode: `dark:` utilities respond to a `.dark` class on <html>, not
-   to prefers-color-scheme alone. The no-flash script in app/layout.tsx sets that
-   class before first paint. (technical-specification.md §8, design spec §2.3) */
+/* Manual dark mode: `dark:` utilities respond to a `.dark` class on <html>, never
+   to prefers-color-scheme. The no-flash script in app/layout.tsx sets that class
+   before first paint (dark unless the visitor chose light). (technical-
+   specification.md §8, design spec §2.3) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Design tokens ─────────────────────────────────────────────────────────
